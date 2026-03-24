@@ -35,8 +35,6 @@ public class AppStart
 
         mediaPlayers.add(st1);
         mediaPlayers.add(lr1);
-
-
         //FIM DE PREENCHER LISTAS
 
         /*
@@ -52,8 +50,7 @@ public class AppStart
             option = input.nextInt();
         }while (option != 0);
         */
-
-
+        
         st1.setPodcast(podcasts.get(0));
         System.out.println(st1.whatsPlaying());
 
