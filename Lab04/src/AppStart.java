@@ -1,10 +1,13 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 public class AppStart
 {
     public static void main(String[] args)
     {
+        Scanner input = new Scanner(System.in);
+        int option = -1;
 
         //CRIAR OBJETOS
         StreamPlayer st1 = new StreamPlayer();
@@ -20,6 +23,7 @@ public class AppStart
         List<MediaPlayer> mediaPlayers = new ArrayList<>();
         //FIM DE CRIAR LISTAS
 
+
         //PREENCHER LISTAS
         stations.add(new Station(88.3, "KFM"));
         stations.add(new Station(93.2, "RFM"));
@@ -34,6 +38,22 @@ public class AppStart
 
 
         //FIM DE PREENCHER LISTAS
+
+        /*
+        do
+        {
+            System.out.println("===MENU DE MIDIA ===========");
+            System.out.println("1- O QUE ESTÁ A TOCAR ?");
+            System.out.println("2- AUMENTAR VOLUME");
+            System.out.println("3- DIMINUIR VOLUME");
+            System.out.println("4- PRÓXIMA ESTAÇÃO");
+            System.out.println("5- ESTAÇÃO ANTERIOR");
+            System.out.println("Escolha uma opção");
+            option = input.nextInt();
+        }while (option != 0);
+        */
+
+
         st1.setPodcast(podcasts.get(0));
         System.out.println(st1.whatsPlaying());
 
@@ -45,18 +65,28 @@ public class AppStart
 
         lr1.nextStation();
         System.out.printf("Volume da rádio ao vivo: %d \n", lr1.getVolume());
+        lr1.increaseVolume();
+        lr1.increaseVolume();
+        lr1.increaseVolume();
+        System.out.printf("Volume da rádio ao vivo depois do aumento: %d \n", lr1.getVolume());
+
+        System.out.printf("%s \n",lr1.whatsPlaying());
 
         lr1.nextStation();
-        System.out.printf("Estação atual: %s \n",lr1.whatsPlaying());
+        System.out.printf("%s (depois de avançar): \n",lr1.whatsPlaying());
 
         lr1.nextStation();
-        System.out.printf("Estação atual: %s \n",lr1.whatsPlaying());
+        System.out.printf("%s (depois de avançar): \n",lr1.whatsPlaying());
 
+
+        lr1.previousStation();
+        System.out.printf("%s (depois de recuar): \n",lr1.whatsPlaying());
 
         for(MediaPlayer mediaPlayer : mediaPlayers)
         {
-            System.out.printf(mediaPlayer.whatsPlaying());
+            System.out.printf("\n %s", mediaPlayer.whatsPlaying());
         }
-
     }
+
+
 }

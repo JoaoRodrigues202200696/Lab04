@@ -25,7 +25,7 @@ public class LiveRadioPlayer extends MediaPlayer
     @Override
     public String whatsPlaying()
     {
-        return getCurrentStation().getName();
+        return String.format("Estação atual: %s",  getCurrentStation().getName());
     }
 
     public int getCurrentStationPositionInList()
